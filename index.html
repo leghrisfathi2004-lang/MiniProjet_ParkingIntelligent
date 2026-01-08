@@ -7,7 +7,114 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <title>Document</title>
 </head>
-<body>
+<body class="w-screen h-screen bg-white flex">
+    <div class="flex bg-slate-900 text-slate-100">
+        <mg class="w-auto h-screen rounded-r-4xl" src="./images/background.png" alt="">
+        <div class="flex flex-col gap-[10px] bg-slate-900 w-full p-6">
+            <div class="w-full flex gap-6 h-40">
+                <div class="flex-1 bg-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Total Spots</p>
+                        <h2 class="text-3xl font-bold text-slate-100">16</h2>
+                    </div>
+                    <i class="text-4xl fa-solid fa-square-parking"></i>
+                </div>
+                <div class="flex-1 bg-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Available</p>
+                        <h2 class="text-3xl font-bold text-green-400">16</h2>
+                    </div>
+                    <i class="text-4xl fa-solid fa-square-check"></i>
+                </div>
+                <div class="flex-1 bg-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-400 text-sm">Occupied</p>
+                        <h2 class="text-3xl font-bold text-red-400">0</h2>
+                    </div>
+                    <i class="text-4xl fa-solid fa-square-xmark"></i>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 w-full h-20 flex justify-between">
+                <button class="bg-green-600 text-xl w-25 rounded-xl">Reserve</button>
+                <button class="bg-green-600 text-xl w-25 rounded-xl">List</button>
+                
+            </div>
+
+            <div class="bg-slate-900 w-full h-full flex flex-col gap-10 p-6">
+                <h1 class="text-xl font-semibold self-center text-slate-200"> Parking Spots </h1>
+                <div class="w-full flex gap-5 justify-center">
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A1 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A2 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A3 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A4 </div>
+
+                    <div class="w-20 h-20 bg-red-800 rounded-lg flex items-center justify-center font-semibold"> A5 </div>
+
+                    <div class="w-20 h-20 bg-red-800 rounded-lg flex items-center justify-center font-semibold"> A6 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A7 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A8 </div>
+                    
+                </div>
+
+                <div class="w-full flex gap-5 justify-center">
+
+                    <div class="w-20 h-20 bg-red-800 rounded-lg flex items-center justify-center font-semibold"> B1 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B2 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B3 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B4 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B5 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B6 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B7 </div>
+
+                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B8 </div>
+                </div>
+
+            </div>
+
+            <div class="fixed hidden inset-0 backdrop-blur-md flex items-center justify-center z-50">
+                <div class="bg-blur-2xl p-6 rounded-lg shadow-lg w-96">
+                     
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <!--kmeel had tableau pour historique ou liste pour quite-->
+    <div class="h-screen w-full bg-green-600">
+        <h1 class="self-center">
+            <table>
+                <tr>
+                    <th>En-tête 1</th>
+                    <th>En-tête 2</th>
+                </tr>
+                <tr>
+                    <td>Donnée 1</td>
+                    <td>Donnée 2</td>
+                </tr>
+                <tr>
+                    <td>Donnée 3</td>
+                    <td>Donnée 4</td>
+                </tr>
+            </table>
+
+        </h1>
+    </div>
+
+    
     
 </body>
 </html>
