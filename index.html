@@ -1,120 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <title>Document</title>
 </head>
-<body class="w-screen h-screen bg-white flex">
-    <div class="flex bg-slate-900 text-slate-100">
-        <mg class="w-auto h-screen rounded-r-4xl" src="./images/background.png" alt="">
-        <div class="flex flex-col gap-[10px] bg-slate-900 w-full p-6">
+
+<body class="w-screen h-screen flex bg-[url('./images/background.png')] bg-cover bg-center bg-no-repeat text-slate-100">
+
+    <div class="flex w-full">
+
+        <div class="flex flex-col gap-6 w-full p-6">
+
             <div class="w-full flex gap-6 h-40">
-                <div class="flex-1 bg-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
+                <div
+                    class="flex-1 bg-slate-900/70 backdrop-blur-xl rounded-2xl p-5 shadow-xl flex items-center justify-between">
                     <div>
                         <p class="text-slate-400 text-sm">Total Spots</p>
-                        <h2 class="text-3xl font-bold text-slate-100">16</h2>
+                        <h2 class="text-3xl font-bold">16</h2>
                     </div>
-                    <i class="text-4xl fa-solid fa-square-parking"></i>
+                    <i class="text-4xl text-blue-400 fa-solid fa-square-parking"></i>
                 </div>
-                <div class="flex-1 bg-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
+
+                <div
+                    class="flex-1 bg-slate-900/70 backdrop-blur-xl rounded-2xl p-5 shadow-xl flex items-center justify-between">
                     <div>
                         <p class="text-slate-400 text-sm">Available</p>
-                        <h2 class="text-3xl font-bold text-green-400">16</h2>
+                        <h2 id="spots_av" class="text-3xl font-bold text-emerald-400">16</h2>
                     </div>
-                    <i class="text-4xl fa-solid fa-square-check"></i>
+                    <i class="text-4xl text-emerald-400 fa-solid fa-square-check"></i>
                 </div>
-                <div class="flex-1 bg-slate-800 rounded-2xl p-5 shadow-lg flex items-center justify-between">
+
+                <div
+                    class="flex-1 bg-slate-900/70 backdrop-blur-xl rounded-2xl p-5 shadow-xl flex items-center justify-between">
                     <div>
                         <p class="text-slate-400 text-sm">Occupied</p>
-                        <h2 class="text-3xl font-bold text-red-400">0</h2>
+                        <h2 id="spots_oc" class="text-3xl font-bold text-rose-400">0</h2>
                     </div>
-                    <i class="text-4xl fa-solid fa-square-xmark"></i>
+                    <i class="text-4xl text-rose-400 fa-solid fa-square-xmark"></i>
                 </div>
             </div>
 
-            <div class="bg-slate-900 w-full h-20 flex justify-between">
-                <button class="bg-green-600 text-xl w-25 rounded-xl">Reserve</button>
-                <button class="bg-green-600 text-xl w-25 rounded-xl">List</button>
-                
+            <div class="w-full h-20 flex justify-between items-center">
+                <button id="reserve_btn"
+                    class="bg-gradient-to-r from-blue-800 to-black hover:to-blue-800 hover:duration-500 px-6 py-3 rounded-xl transition">
+                    Reserve
+                </button>
+                <button id="switch_btn"
+                    class="bg-gradient-to-r from-blue-800 to-black hover:to-blue-800 hover:duration-500 px-6 py-3 rounded-xl transition">
+                    historique
+                </button>
             </div>
 
-            <div class="bg-slate-900 w-full h-full flex flex-col gap-10 p-6">
-                <h1 class="text-xl font-semibold self-center text-slate-200"> Parking Spots </h1>
-                <div class="w-full flex gap-5 justify-center">
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A1 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A2 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A3 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A4 </div>
-
-                    <div class="w-20 h-20 bg-red-800 rounded-lg flex items-center justify-center font-semibold"> A5 </div>
-
-                    <div class="w-20 h-20 bg-red-800 rounded-lg flex items-center justify-center font-semibold"> A6 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A7 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> A8 </div>
-                    
+            <div class="w-full flex flex-col gap-10 p-6 bg-slate-900/40 backdrop-blur-xl rounded-2xl shadow-xl">
+                <h1 class="text-xl font-semibold self-center text-slate-200">Parking Spots</h1>
+                <div class="flex gap-5 justify-center">
+                    <div id="A1"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A1</div>
+                    <div id="A2"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A2</div>
+                    <div id="A3"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A3</div>
+                    <div id="A4"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A4</div>
+                    <div id="A5"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A5</div>
+                    <div id="A6"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A6</div>
+                    <div id="A7"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A7</div>
+                    <div id="A8"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        A8</div>
                 </div>
 
-                <div class="w-full flex gap-5 justify-center">
-
-                    <div class="w-20 h-20 bg-red-800 rounded-lg flex items-center justify-center font-semibold"> B1 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B2 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B3 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B4 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B5 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B6 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B7 </div>
-
-                    <div class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold"> B8 </div>
+                <div class="flex gap-5 justify-center">
+                    <div id="B1"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B1</div>
+                    <div id="B2"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B2</div>
+                    <div id="B3"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B3</div>
+                    <div id="B4"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B4</div>
+                    <div id="B5"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B5</div>
+                    <div id="B6"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B6</div>
+                    <div id="B7"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B7</div>
+                    <div id="B8"
+                        class="w-20 h-20 bg-slate-700 rounded-lg flex items-center justify-center font-semibold hover:scale-105 transition-all duration-200">
+                        B8</div>
                 </div>
-
             </div>
+        </div>
+        <!--list or history------->
+        <div class="w-full p-6">
+            <div
+                class="bg-slate-900/70 backdrop-blur-xl h-full rounded-2xl shadow-xl flex flex-col items-center pt-10 gap-8 overflow-y-auto">
+                <h1 class="uppercase text-3xl font-bold">List Actual</h1>
+                <div class="w-full max-w-md mx-auto">
+                    <div class="flex items-center gap-3 bg-slate-900/70 backdrop-blur-xl border border-white/10 rounded-2xl px-4 py-3 shadow-xl">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                        <input type="text" placeholder="Search matricule or spot..." class="w-full bg-transparent outline-none text-slate-100 placeholder-slate-400">
+                        <button class="text-slate-400 hover:text-blue-400 transition">
+                            <i class="fa-solid fa-xmark"></i></button>
+  </div>
+</div>
 
-            <div class="fixed hidden inset-0 backdrop-blur-md flex items-center justify-center z-50">
-                <div class="bg-blur-2xl p-6 rounded-lg shadow-lg w-96">
-                     
-
-                </div>
+                <table id="table" class="min-w-full divide-y divide-slate-700 text-center">
+                    <thead>
+                        <tr class="bg-slate-800/70">
+                            <th class="py-3 text-slate-400">ID</th>
+                            <th class="text-slate-400">Type</th>
+                            <th class="text-slate-400">Matricule</th>
+                            <th class="text-slate-400">Entry</th>
+                            <th id="switch_col" class="text-slate-400">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                    </tbody>
+                </table>
             </div>
-            
         </div>
     </div>
-    <!--kmeel had tableau pour historique ou liste pour quite-->
-    <div class="h-screen w-full bg-green-600">
-        <h1 class="self-center">
-            <table>
-                <tr>
-                    <th>En-tête 1</th>
-                    <th>En-tête 2</th>
-                </tr>
-                <tr>
-                    <td>Donnée 1</td>
-                    <td>Donnée 2</td>
-                </tr>
-                <tr>
-                    <td>Donnée 3</td>
-                    <td>Donnée 4</td>
-                </tr>
-            </table>
 
-        </h1>
+    <!-- Modal -->
+    <div id="modal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50">
+        <div class="bg-slate-900/80 backdrop-blur-xl rounded-2xl p-6 w-96 shadow-2xl">
+            <h2 class="text-xl font-semibold mb-4 text-center">Add Vehicle</h2>
+
+            <div class="flex flex-col gap-4">
+                <input id="input_matricule" type="text" placeholder="Matricule"
+                    class="bg-slate-800/70 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-600">
+
+                <select id="input_type" class="bg-slate-800/70 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-600" placeholder="type">
+                    <option value="">Select type</option>
+                    <option value="Car">Car</option>
+                    <option Value="Moto">Moto</option>
+                    <option value="Truck">Truck</option>
+                </select>
+
+                <div class="flex gap-4 justify-end pt-2">
+                    <button id="cancel_btn" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600">Cancel</button>
+                    <button id="save_btn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700">Save</button>
+                </div>
+            </div>
+        </div>
     </div>
-
-    
-    
+    <script src="./script.js"></script>
 </body>
 </html>
